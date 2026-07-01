@@ -1,0 +1,13 @@
+Package: EuropeanUpandIn
+Type: Package
+Title: 'Monty Carlo Simulation for Option Pricing'
+Version: 1.0
+Date: 2026-01-18
+Author: Kacper Geisshirt
+Maintainer: Kacper Geisshirt <geisshirtkacper@gmail.com>
+Description: This package is meant to return the theoretical price of an European style up-and-in call option with a barrier active between the moment of pricing and the option expiry.
+License: GPL (>= 2)
+Imports: Rcpp (>= 1.0.5)
+LinkingTo: Rcpp
+RoxygenNote: 7.3.2
+Encoding: UTF-8

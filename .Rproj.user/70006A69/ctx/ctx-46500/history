@@ -1,0 +1,314 @@
+Rcpp::compileAttributes()
+Rcpp::compileAttributes()
+setwd("C:/Users/Kacpiro Recenzje/Desktop/Studia/Applied Finance/Kacper_Geisshirt_Option_Pricer") # adjust
+Rcpp::compileAttributes()
+Rcpp::compileAttributes()
+knitr::opts_chunk$set(echo = TRUE)
+install.packages("C:/Users/Kacpiro Recenzje/Desktop/Studia/Applied Finance/Kacper_Geisshirt_Option_Pricer", repos = NULL, type = "source"); library(optionPricer1)
+#install.packages("C:/Users/Kacpiro Recenzje/Desktop/Studia/Applied Finance/Kacper_Geisshirt_Option_Pricer", repos = NULL, type = "source")
+library(EuropeanUpandIn)
+library(tidyverse)  # ggplot2, dplyr, tidyr, purrr, etc.
+library(tidyverse)  # ggplot2, dplyr, tidyr, purrr, etc.
+library(scales)
+set.seed(123)
+S0 <- 105
+K  <- 110
+r  <- 0.05
+B <- 125
+nSteps <- 252
+nPaths <- 50000
+price0 <- getUpAndInCallPriceMC(
+Expiry = 0.75,
+Strike = K,
+Spot   = S0,
+Vol    = 0.21,
+r      = r,
+Barrier = B,
+nSteps = nSteps,
+NumberOfPaths = nPaths
+)
+price0
+# Grid for volatility and maturity
+vol_grid <- seq(0.05, 0.60, by = 0.05)
+T_grid   <- seq(0.10, 2.00, by = 0.10)
+grid <- tidyr::expand_grid(
+Vol = vol_grid,
+Expiry = T_grid
+)
+# Compute price at each (Vol, Expiry)
+# Tip: keep nPaths moderate here; this can get expensive.
+grid_priced <- grid %>%
+mutate(
+Price = purrr::pmap_dbl(
+list(Expiry, Vol),
+~ getUpAndInCallPriceMC(
+Expiry = ..1,
+Strike = K,
+Spot   = S0,
+Vol    = ..2,
+r      = r,
+Barrier = B,
+nSteps = nSteps,
+NumberOfPaths = nPaths
+)
+)
+)
+View(grid)
+dplyr::glimpse(grid_priced)
+ggplot(grid_priced, aes(x = Expiry, y = Vol, fill = Price)) +
+geom_tile() +
+scale_fill_viridis_c(option = "plasma") +
+labs(
+title = "Up-and-In Call Price Surface (Monte Carlo)",
+subtitle = paste0("S0=", S0, ", K=", K, ", r=", r, ", B=", B,
+", steps=", nSteps, ", paths=", nPaths),
+x = "Time to maturity (T)",
+y = "Volatility (σ)",
+fill = "Price"
+) +
+theme_minimal(base_size = 12)
+ggplot(grid_priced, aes(x = Expiry, y = Vol)) +
+geom_tile(aes(fill = Price)) +
+geom_contour(aes(z = Price), color = "white", linewidth = 0.3) +
+scale_fill_viridis_c(option = "plasma") +
+labs(
+title = "Up-and-In Call Price Surface with Contours",
+subtitle = paste0("S0=", S0, ", K=", K, ", r=", r, ", B=", B,
+", steps=", nSteps, ", paths=", nPaths),
+x = "Time to maturity (T)",
+y = "Volatility (σ)",
+fill = "Price"
+) +
+theme_minimal(base_size = 12)
+ggplot(grid_priced, aes(x = Expiry, y = Vol, fill = Price)) +
+geom_tile() +
+scale_fill_viridis_c(option = "plasma") +
+labs(
+title = "Up-and-In Call Price Surface (Monte Carlo)",
+subtitle = paste0("S0=", S0, ", K=", K, ", r=", r, ", B=", B,
+", steps=", nSteps, ", paths=", nPaths),
+x = "Time to maturity (T)",
+y = "Volatility (σ)",
+fill = "Price"
+) +
+theme_minimal(base_size = 12)
+knitr::opts_chunk$set(echo = TRUE)
+# Packages
+library(tidyverse)  # ggplot2, dplyr, tidyr, purrr, etc.
+library(scales)
+# If your package is already installed, this should work:
+#library(optionPricer1)
+# If you're developing locally and NOT installed yet, use ONE of these instead:
+# (A) devtools load (recommended for local dev)
+# library(devtools); load_all(".")
+# (B) or just install once from the package root:
+#install.packages("C:/Users/Kacpiro Recenzje/Desktop/Studia/Applied Finance/Kacper_Geisshirt_Option_Pricer", repos = NULL, type = "source")
+library(EuropeanUpandIn)
+set.seed(123)
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(scales)
+#install.packages("path", repos = NULL, type = "source")
+library(EuropeanUpandIn)
+set.seed(123)
+S0 <- 105
+K  <- 110
+r  <- 0.05
+# Choose a barrier that "slightly influences" the option value
+B <- 125
+# Monte Carlo controls
+nSteps <- 252
+nPaths <- 50000
+price0 <- getUpAndInCallPriceMC(
+Expiry = 0.75,
+Strike = K,
+Spot   = S0,
+Vol    = 0.21,
+r      = r,
+Barrier = B,
+nSteps = nSteps,
+NumberOfPaths = nPaths
+)
+price0
+# Grid for volatility and maturity
+vol_grid <- seq(0.05, 0.60, by = 0.05)
+T_grid   <- seq(0.10, 2.00, by = 0.10)
+grid <- tidyr::expand_grid(
+Vol = vol_grid,
+Expiry = T_grid
+)
+# Compute price at each (Vol, Expiry)
+# Tip: keep nPaths moderate here; this can get expensive.
+grid_priced <- grid %>%
+mutate(
+Price = purrr::pmap_dbl(
+list(Expiry, Vol),
+~ getUpAndInCallPriceMC(
+Expiry = ..1,
+Strike = K,
+Spot   = S0,
+Vol    = ..2,
+r      = r,
+Barrier = B,
+nSteps = nSteps,
+NumberOfPaths = nPaths
+)
+)
+)
+dplyr::glimpse(grid_priced)
+install.packages("C:\Users\Kacpiro Recenzje\Desktop\Studia\Applied Finance\Kacper_Geisshirt_Option_Pricer", repos = NULL, type = "source")
+library(tidyverse)
+library(scales)
+install.packages("C:\\Users\\Kacpiro Recenzje\\Desktop\\Studia\\Applied Finance\\Kacper_Geisshirt_Option_Pricer", repos = NULL, type = "source")
+library(EuropeanUpandIn)
+set.seed(123)
+R CMD build C:/tmp/Kacper_Geisshirt_Option_Pricer
+build C:/tmp/Kacper_Geisshirt_Option_Pricer
+devtools::build("C:\\Users\\Kacpiro Recenzje\\Desktop\\Studia\\Applied Finance\\Kacper_Geisshirt_Option_Pricer")
+devtools::build("C:\\Users\\Kacpiro Recenzje\\Desktop\\Studia\\Applied Finance\\Kacper_Geisshirt_Option_Pricer")
+devtools::build("C:\\Users\\Kacpiro Recenzje\\Desktop\\Studia\\Applied Finance\\Kacper_Geisshirt_Option_Pricer")
+devtools::build("C:\\Users\\Kacpiro Recenzje\\Desktop\\Studia\\Applied Finance\\Kacper_Geisshirt_Option_Pricer")
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(scales)
+install.packages("C:\\Users\\Kacpiro Recenzje\\Desktop\\Studia\\Applied Finance\\Kacper_Geisshirt_Option_Pricer", repos = NULL, type = "source")
+library(EuropeanUpandIn)
+set.seed(123)
+library(tidyverse)
+library(scales)
+install.packages(
+"C:/Users/Kacpiro Recenzje/Desktop/Studia/Applied Finance/Kacper_Geisshirt_Option_Pricer/EuropeanUpandIn_0.1.0.tar.gz",
+repos = NULL,
+type = "source"
+)
+set.seed(123)
+knitr::opts_chunk$set(echo = TRUE)
+install.packages(
+"C:\\Users\\Kacpiro Recenzje\\Desktop\\Studia\\Applied Finance\\EuropeanUpandIn_1.0.tar.gz",
+repos = NULL,
+type = "source"
+)
+S0 <- 105
+K  <- 110
+r  <- 0.05
+# Choose a barrier that "slightly influences" the option value
+B <- 125
+# Monte Carlo controls
+nSteps <- 252
+nPaths <- 50000
+price0 <- getUpAndInCallPriceMC(
+Expiry = 0.75,
+Strike = K,
+Spot   = S0,
+Vol    = 0.21,
+r      = r,
+Barrier = B,
+nSteps = nSteps,
+NumberOfPaths = nPaths
+)
+#install.packages("C:\\Users\\Kacpiro Recenzje\\Desktop\\Studia\\Applied Finance\\EuropeanUpandIn_1.0.tar.gz",repos = NULL,type = "source")
+library(EuropeanUpandIn)
+S0 <- 105
+K  <- 110
+r  <- 0.05
+# Choose a barrier that "slightly influences" the option value
+B <- 125
+# Monte Carlo controls
+nSteps <- 252
+nPaths <- 50000
+price0 <- getUpAndInCallPriceMC(
+Expiry = 0.75,
+Strike = K,
+Spot   = S0,
+Vol    = 0.21,
+r      = r,
+Barrier = B,
+nSteps = nSteps,
+NumberOfPaths = nPaths
+)
+price0
+# Grid for volatility and maturity
+vol_grid <- seq(0.05, 0.60, by = 0.05)
+T_grid   <- seq(0.10, 2.00, by = 0.10)
+grid <- tidyr::expand_grid(
+Vol = vol_grid,
+Expiry = T_grid
+)
+# Compute price at each (Vol, Expiry)
+# Tip: keep nPaths moderate here; this can get expensive.
+grid_priced <- grid %>%
+mutate(
+Price = purrr::pmap_dbl(
+list(Expiry, Vol),
+~ getUpAndInCallPriceMC(
+Expiry = ..1,
+Strike = K,
+Spot   = S0,
+Vol    = ..2,
+r      = r,
+Barrier = B,
+nSteps = nSteps,
+NumberOfPaths = nPaths
+)
+)
+)
+knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(scales)
+#install.packages("C:\\Users\\Kacpiro Recenzje\\Desktop\\Studia\\Applied Finance\\EuropeanUpandIn_1.0.tar.gz",repos = NULL,type = "source")
+library(EuropeanUpandIn)
+set.seed(123)
+S0 <- 105
+K  <- 110
+r  <- 0.05
+# Choose a barrier that "slightly influences" the option value
+B <- 125
+# Monte Carlo controls
+nSteps <- 252
+nPaths <- 50000
+price0 <- getUpAndInCallPriceMC(
+Expiry = 0.75,
+Strike = K,
+Spot   = S0,
+Vol    = 0.21,
+r      = r,
+Barrier = B,
+nSteps = nSteps,
+NumberOfPaths = nPaths
+)
+price0
+# Grid for volatility and maturity
+vol_grid <- seq(0.05, 0.60, by = 0.05)
+T_grid   <- seq(0.10, 2.00, by = 0.10)
+grid <- tidyr::expand_grid(
+Vol = vol_grid,
+Expiry = T_grid
+)
+# Compute price at each (Vol, Expiry)
+# Tip: keep nPaths moderate here; this can get expensive.
+grid_priced <- grid %>%
+mutate(
+Price = purrr::pmap_dbl(
+list(Expiry, Vol),
+~ getUpAndInCallPriceMC(
+Expiry = ..1,
+Strike = K,
+Spot   = S0,
+Vol    = ..2,
+r      = r,
+Barrier = B,
+nSteps = nSteps,
+NumberOfPaths = nPaths
+)
+)
+)
+dplyr::glimpse(grid_priced)
+devtools::build("C:/Users/Kacpiro Recenzje/Desktop/Studia/Applied Finance/Kacper_Geisshirt_Option_Pricer")
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(scales)
+install.packages("C:\\Users\\Kacpiro Recenzje\\Desktop\\Studia\\Applied Finance\\EuropeanUpandIn_1.0.tar.gz",repos = NULL,type = "source")
+library(EuropeanUpandIn)
+set.seed(123)
+devtools::build("C:/Users/Kacpiro Recenzje/Desktop/Studia/Applied Finance/Kacper_Geisshirt_Option_Pricer")
